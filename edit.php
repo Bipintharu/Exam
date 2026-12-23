@@ -5,27 +5,24 @@ $id = $_GET['id'] ?? $_POST['id'] ?? 0;
 $error = "";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $item_name    = trim($_POST['item_name'] ?? '');
-    $category     = trim($_POST['category'] ?? '');
-    $price        = $_POST['price'] ?? 0;
-    $availability = trim($_POST['availability'] ?? '');
+    $pet_name    = trim($_POST['pet_name'] ?? '');
+    $species     = trim($_POST['species'] ?? '');
+ 
 
-    if ($item_name === '' || $price <= 0) {
-        $error = "Please enter an item name and a price greater than 0.";
+    if ($pet_name === '') {
+        $error = "Please enter an pet name.";
     } else {
         $stmt = $pdo->prepare(
-            "UPDATE menu_items
-             SET item_name = :item_name,
-                 category = :category,
-                 price = :price,
-                 availability = :availability
+            "UPDATE Pet
+             SET pet_name = :pet_name,
+                 species = :species,
+                
              WHERE id = :id"
         );
         $stmt->execute([
-            'item_name'    => $item_name,
-            'category'     => $category,
-            'price'        => $price,
-            'availability' => $availability,
+            'pet_name'    => $pet_name,
+            'species'     => $species,
+           
             'id'           => $id
         ]);
 
@@ -34,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$stmt = $pdo->prepare("SELECT * FROM menu_items WHERE id = :id");
+$stmt = $pdo->prepare("SELECT * FROM pet_name WHERE id = :id");
 $stmt->execute(['id' => $id]);
 $item = $stmt->fetch();
 
@@ -46,13 +43,13 @@ if (!$item) {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Edit Menu Item</title>
+    <title>Edit pet</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <h1>Edit Menu Item</h1>
-        <a href="index.php" class="btn btn-back">Back to Menu</a>
+        <h1>Edit pet</h1>
+        <a href="index.php" class="btn btn-back">Back to pet</a>
     </header>
 
     <main>
@@ -60,33 +57,25 @@ if (!$item) {
             <p class="error"><?= htmlspecialchars($error) ?></p>
         <?php endif; ?>
 
-        <form method="post" class="menu-form">
+        <form method="post" class="pet-form">
             <input type="hidden" name="id" value="<?= htmlspecialchars($item['id']) ?>">
 
-            <label>Item Name
-                <input type="text" name="item_name" value="<?= htmlspecialchars($item['item_name']) ?>" required>
+            <label>Pet Name
+                <input type="text" name="pet_name" value="<?= htmlspecialchars($item['pet_name']) ?>" required>
             </label>
 
-            <label>Category
-                <select name="category">
-                    <option value="Coffee" <?= $item['category'] === 'Coffee' ? 'selected' : '' ?>>Coffee</option>
-                    <option value="Tea" <?= $item['category'] === 'Tea' ? 'selected' : '' ?>>Tea</option>
-                    <option value="Pastry" <?= $item['category'] === 'Pastry' ? 'selected' : '' ?>>Pastry</option>
+            <label>Species
+                <select name="species">
+                    <option value="Tom" <?= $item['species'] === 'Tom' ? 'selected' : '' ?>>Tom</option>
+                    <option value="Jerry" <?= $item['species'] === 'Jerry' ? 'selected' : '' ?>>Jerry</option>
+                    <option value="Bob" <?= $item['species'] === 'Bob' ? 'selected' : '' ?>>Bob</option>
                 </select>
             </label>
 
-            <label>Price (Rs.)
-                <input type="number" step="0.01" name="price" value="<?= htmlspecialchars($item['price']) ?>" required>
-            </label>
+            
 
-            <label>Availability
-                <select name="availability">
-                    <option value="In Stock" <?= $item['availability'] === 'In Stock' ? 'selected' : '' ?>>In Stock</option>
-                    <option value="Sold Out" <?= $item['availability'] === 'Sold Out' ? 'selected' : '' ?>>Sold Out</option>
-                </select>
-            </label>
 
-            <button type="submit" class="btn btn-edit">Update Item</button>
+            <button type="submit" class="btn btn-edit">Update Pet</button>
         </form>
     </main>
 </body>

@@ -7,26 +7,25 @@ $items = $pdo->query("SELECT * FROM menu_items ORDER BY id DESC")->fetchAll();
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Café Menu Management</title>
+    <title>Pet Visit Center</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <h1>Café Menu</h1>
-        <a href="add.php" class="btn btn-add">Add New Item</a>
+        <h1>Pet Visit Center</h1>
+        <a href="add.php" class="btn btn-add">Add New Pet</a>
     </header>
 
     <main>
         <?php if (empty($items)): ?>
-            <p>No menu items found.</p>
+            <p>No pet found.</p>
         <?php else: ?>
             <section class="menu-grid">
                 <?php foreach ($items as $item): ?>
                     <article class="menu-card">
-                        <h2><?= htmlspecialchars($item['item_name']) ?></h2>
-                        <p><strong>Category:</strong> <?= htmlspecialchars($item['category']) ?></p>
-                        <p><strong>Price:</strong> Rs. <?= htmlspecialchars($item['price']) ?></p>
-                        <p><strong>Status:</strong> <?= htmlspecialchars($item['availability']) ?></p>
+                        <h2><?= htmlspecialchars($item['pet_name']) ?></h2>
+                        <p><strong>Species:</strong> <?= htmlspecialchars($item['species']) ?></p>
+                       
 
                         <div class="actions">
                             <a href="edit.php?id=<?= $item['id'] ?>" class="btn btn-edit">Edit</a>

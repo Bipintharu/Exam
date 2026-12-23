@@ -4,23 +4,21 @@ require 'connect.php';
 $error = "";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $item_name    = trim($_POST['item_name'] ?? '');
-    $category     = trim($_POST['category'] ?? '');
-    $price        = $_POST['price'] ?? 0;
-    $availability = trim($_POST['availability'] ?? '');
+    $pet_name    = trim($_POST['pet_name'] ?? '');
+    $species     = trim($_POST['species'] ?? '');
+    
 
-    if ($item_name === '' || $price <= 0) {
-        $error = "Please enter an item name and a price greater than 0.";
+    if ($pet_name === '' ) {
+        $error = "Please enter an item name.";
     } else {
         $stmt = $pdo->prepare(
-            "INSERT INTO menu_items (item_name, category, price, availability)
-             VALUES (:item_name, :category, :price, :availability)"
+            "INSERT INTO pet (pet_name, species)
+             VALUES (:pet_name, :species)"
         );
         $stmt->execute([
-            'item_name'    => $item_name,
-            'category'     => $category,
-            'price'        => $price,
-            'availability' => $availability
+            'pet_name'    => $pet_name,
+            'species'     => $species,
+            
         ]);
 
         header("Location: index.php");
@@ -32,13 +30,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Add Menu Item</title>
+    <title>Add Pet</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <h1>Add Menu Item</h1>
-        <a href="index.php" class="btn btn-back">Back to Menu</a>
+        <h1>Add Pet</h1>
+        <a href="index.php" class="btn btn-back">Back to Pet</a>
     </header>
 
     <main>
@@ -47,30 +45,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
 
         <form method="post" class="menu-form">
-            <label>Item Name
-                <input type="text" name="item_name" required>
+            <label>Pet Name
+                <input type="text" name="pet_name" required>
             </label>
 
-            <label>Category
-                <select name="category">
-                    <option value="Coffee">Coffee</option>
-                    <option value="Tea">Tea</option>
-                    <option value="Pastry">Pastry</option>
+            <label>species
+                <select name="species">
+                    <option value="Cat">Cat</option>
+                    <option value="Mouse">Mouse</option>
+                    <option value="Dog">Dog</option>
                 </select>
             </label>
 
-            <label>Price (Rs.)
-                <input type="number" step="0.01" name="price" required>
-            </label>
 
-            <label>Availability
-                <select name="availability">
-                    <option value="In Stock">In Stock</option>
-                    <option value="Sold Out">Sold Out</option>
-                </select>
-            </label>
+           
 
-            <button type="submit" class="btn btn-add">Save Item</button>
+            <button type="submit" class="btn btn-add">Save Pet</button>
         </form>
     </main>
 </body>

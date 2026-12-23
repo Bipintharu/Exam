@@ -2,7 +2,7 @@
 require 'connect.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !empty($_POST['id'])) {
-    $stmt = $pdo->prepare("DELETE FROM menu_items WHERE id = :id");
+    $stmt = $pdo->prepare("DELETE FROM pet_name WHERE id = :id");
     $stmt->execute(['id' => $_POST['id']]);
 }
 
